@@ -1,0 +1,118 @@
+=====================================
+TEMPLATE KONFIGURASI FIREBASE
+=====================================
+
+INSTRUKSI:
+1. Buka Firebase Console: https://console.firebase.google.com/
+2. Pilih project Anda
+3. Klik ⚙️ (Settings) → Project settings
+4. Scroll ke bawah ke bagian "Your apps"
+5. Klik ikon Web (</>) jika belum ada app
+6. Salin konfigurasi yang muncul
+7. Paste ke index.html (ganti bagian firebaseConfig)
+
+=====================================
+LOKASI DI index.html
+=====================================
+
+Cari baris ini di index.html (sekitar baris 250-260):
+
+    const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+        appId: "YOUR_APP_ID"
+    };
+
+=====================================
+CONTOH KONFIGURASI YANG BENAR
+=====================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    authDomain: "tiket-konser-12345.firebaseapp.com",
+    projectId: "tiket-konser-12345",
+    storageBucket: "tiket-konser-12345.appspot.com",
+    messagingSenderId: "123456789012",
+    appId: "1:123456789012:web:abcdef1234567890"
+};
+
+=====================================
+CHECKLIST SEBELUM SIMPAN
+=====================================
+
+✅ Semua nilai "YOUR_XXX" sudah diganti
+✅ Semua nilai ada tanda kutip ("...")
+✅ Ada koma di setiap baris kecuali baris terakhir
+✅ Tidak ada typo atau karakter yang hilang
+✅ projectId sama dengan nama project di Firebase
+✅ authDomain diakhiri dengan .firebaseapp.com
+✅ storageBucket diakhiri dengan .appspot.com
+
+=====================================
+FIRESTORE RULES (PRODUCTION MODE)
+=====================================
+
+Setelah testing selesai, ganti Firestore Rules dengan ini:
+
+1. Buka Firebase Console
+2. Klik "Firestore Database"
+3. Klik tab "Rules"
+4. Paste kode di bawah ini:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tickets/{ticketId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+  }
+}
+
+5. Klik "Publish"
+
+=====================================
+CATATAN PENTING
+=====================================
+
+⚠️ API Key di kode bersifat PUBLIC - ini NORMAL
+   Keamanan dijaga oleh Firestore Rules, bukan API Key
+
+⚠️ Jangan share konfigurasi di public repository
+   Jika sudah terlanjur, regenerate API Key di Firebase Console
+
+⚠️ Mode test hanya berlaku 30 hari
+   Ubah ke production mode sebelum 30 hari habis
+
+⚠️ Backup konfigurasi ini di tempat aman
+   Anda akan membutuhkannya jika ingin deploy ulang
+
+=====================================
+LINK PENTING
+=====================================
+
+Firebase Console:
+https://console.firebase.google.com/
+
+Dokumentasi Firestore:
+https://firebase.google.com/docs/firestore
+
+Dokumentasi Firestore Rules:
+https://firebase.google.com/docs/firestore/security/get-started
+
+=====================================
+SUPPORT
+=====================================
+
+Jika ada masalah:
+1. Baca TROUBLESHOOTING.md
+2. Baca PANDUAN_FIREBASE.md
+3. Cek Console browser (F12)
+4. Google error message
+5. Tanya di Stack Overflow atau Firebase Community
+
+=====================================
